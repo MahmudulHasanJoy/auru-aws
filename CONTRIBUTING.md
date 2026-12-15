@@ -1,6 +1,6 @@
-# Contributing to Aura
+# Contributing to Auru
 
-Thank you for wanting to contribute to Aura! This guide explains how to get started.
+Thank you for wanting to contribute to Auru! This guide explains how to get started.
 
 ## How to contribute
 

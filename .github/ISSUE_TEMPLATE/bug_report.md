@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Create a report to help us improve Aura
+about: Create a report to help us improve Auru
 title: "[BUG] "
 labels: ["bug"]
 ---

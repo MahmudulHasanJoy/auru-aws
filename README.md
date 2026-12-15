@@ -1,14 +1,14 @@
-# Aura
+# Auru
 
 Official documents, delivered online — a full-stack document management platform connecting citizens with public issuing authorities.
 
-> **Inspiration:** Aura was remade from the **AURU** reference project. This repository is a clean re-implementation with a professional repository structure, ready for Docker Compose deployment on AWS EC2.
+> **Inspiration:** Auru was remade from the **AURU** reference project. This repository is a clean re-implementation with a professional repository structure, ready for Docker Compose deployment on AWS EC2.
 
 ---
 
-## What Aura Does
+## What Auru Does
 
-Aura lets citizens request official public documents (birth certificates, national IDs, e-passports, driving licenses), tracks each request through review and approval, and lets citizens download the issued document once an authority approves it. Government administrators manage the document-type registry and the issuing authorities.
+Auru lets citizens request official public documents (birth certificates, national IDs, e-passports, driving licenses), tracks each request through review and approval, and lets citizens download the issued document once an authority approves it. Government administrators manage the document-type registry and the issuing authorities.
 
 All stored documents are encrypted at rest with **AES-256-GCM** before being written to the database.
 
@@ -160,7 +160,7 @@ The API and database are **not** exposed to the internet — only the frontend (
 
 ## Measuring Impact
 
-If you're running Aura for a pilot or production deployment, track these metrics to measure impact:
+If you're running Auru for a pilot or production deployment, track these metrics to measure impact:
 
 | Metric | What it tells you | How to capture |
 |--------|------------------|----------------|

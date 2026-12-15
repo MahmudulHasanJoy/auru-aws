@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea for Aura
+about: Suggest an idea for Auru
 title: "[FEATURE] "
 labels: ["enhancement"]
 ---
