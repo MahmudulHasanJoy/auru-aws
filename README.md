@@ -183,7 +183,12 @@ Full deployment steps are in [`DEPLOY.md`](./DEPLOY.md).
 
 ## Live Deployment
 
-Auru is deployed and running on AWS EC2 (Docker Compose, Caddy + Let's Encrypt HTTPS). Functional and access-control smoke testing passed 17 of 17 (health, catalog, signup, login, request create/approve/download, role-based access control).
+Auru is deployed and running on AWS EC2 (Docker Compose, Caddy + Let's Encrypt HTTPS).
+
+- **Live site:** https://3-38-180-141.sslip.io
+- Functional and access-control smoke testing passed 17 of 17 (health, catalog, signup, login, request create/approve/download, role-based access control).
+
+> **Note:** The live site's page title still reads "Aura" — that's in the frontend source code and was intentionally left unchanged.
 
 See [`DEPLOY.md`](./DEPLOY.md) for the deployment runbook. The live instance is managed separately from this repository — do not stop or terminate it without the owner's approval.
 
