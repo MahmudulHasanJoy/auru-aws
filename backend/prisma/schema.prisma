@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Status {
+  PENDING
+  APPROVED
+}
+
+model Admin {
+  id           String @id @default(cuid())
+  username     String @unique
+  passwordHash String
+}
+
+model DocType {
+  id          String      @id @default(cuid())
+  code        String      @unique
+  name        String
+  createdAt   DateTime    @default(now())
+  authorities Authority[]
+  requests    Request[]
+}
+
+model Authority {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+  docTypeId    String
+  docType      DocType  @relation(fields: [docTypeId], references: [id])
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  nid          String
+  phone        String    @unique
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  requests     Request[]
+}
+
+model Request {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  docTypeId String
+  docType   DocType   @relation(fields: [docTypeId], references: [id])
+  status    Status    @default(PENDING)
+  createdAt DateTime  @default(now())
+  document  Document?
+}
+
+// The file is encrypted by the server (AES-256-GCM) before it is stored.
+model Document {
+  id        String  @id @default(cuid())
+  requestId String  @unique
+  request   Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  fileName  String
+  mimeType  String
+  iv        Bytes
+  authTag   Bytes
+  data      Bytes
+}
