@@ -22,6 +22,18 @@ All stored documents are encrypted at rest with **AES-256-GCM** before being wri
 
 ---
 
+## ⚠️ Important — Not Production-Ready
+
+This is a **course-project prototype**, not a production system. Do not use it with real ID documents or real citizen data.
+
+- OTP `1234` and password `1234` are mock values for every role, including admin and authority.
+- Face verification is simulated — it always shows "Verified" with no camera.
+- No rate limiting, no email verification, no password reset, no MFA.
+- JWT is stored in `sessionStorage` (not HttpOnly cookies).
+- Use only **synthetic test data**. Never upload real NID, birth certificate, passport, or driving-license scans.
+
+---
+
 ## Features
 
 - Role-based access: Citizen / Authority / Government
@@ -31,6 +43,7 @@ All stored documents are encrypted at rest with **AES-256-GCM** before being wri
 - Document-type and authority management (admin only)
 - Responsive dark-themed Next.js frontend with Tailwind CSS
 - Docker Compose deployment on AWS EC2 (frontend exposed on port 80; API and database are **not** exposed publicly)
+- Caddy reverse proxy with Let's Encrypt HTTPS on the live deployment
 - Mock verification for demos: OTP `1234`, password `1234`, face check shows "Verified"
 
 ---
@@ -40,9 +53,9 @@ All stored documents are encrypted at rest with **AES-256-GCM** before being wri
 | Layer | Technology |
 |-------|-----------|
 | Frontend | Next.js 15 (App Router), React 19, Tailwind CSS 4, lucide-react |
-| Backend | Express.js, Prisma ORM, PostgreSQL |
+| Backend | Express.js 4, Prisma ORM 6, PostgreSQL 16 |
 | Cryptography | Node.js `crypto` — AES-256-GCM |
-| Auth | JSON Web Tokens (JWT) |
+| Auth | JSON Web Tokens (JWT, HS256) |
 | DevOps | Docker, Docker Compose, AWS EC2 |
 
 ---
@@ -144,17 +157,35 @@ The frontend proxies `/api` requests to `http://localhost:4000` via `next.config
 
 Full deployment steps are in [`DEPLOY.md`](./DEPLOY.md).
 
-**Summary:**
+**Architecture on AWS:**
 
-1. Launch an EC2 instance (t3.small or larger, Ubuntu 22.04 or 24.04).
-2. Security group: open 22 (SSH) and 80 (HTTP); later 443 (HTTPS). Do **not** open 4000 or 5432.
+- EC2 instance running Ubuntu, with Docker Compose orchestrating three containers:
+  - `db` — PostgreSQL 16 (not exposed publicly)
+  - `api` — Express 4 + Prisma API on port 4000 (not exposed publicly)
+  - `web` — Next.js 15 frontend on port 3000, exposed on port 80
+- Caddy reverse proxy in front of the frontend, terminating Let's Encrypt TLS on port 443
+- Security group allows inbound TCP 80 and 443 only. SSH (22), the API port (4000), and the database port (5432) are **not** open to the internet.
+- No custom domain is required — the live deployment uses a free sslip.io name. If the instance is stopped and started, its public IP (and therefore the sslip.io URL) changes.
+- Secrets (`DATABASE_URL`, `JWT_SECRET`, `DOC_KEY`) are generated on the server and stored in `/opt/auru/.env` — they are never committed to this repository.
+- Free tier only. No billable resources beyond what the free tier covers.
+
+**Summary of deploy steps:**
+
+1. Launch an EC2 instance (Ubuntu 24.04).
+2. Security group: allow TCP 80 (HTTP) and 443 (HTTPS) only. Do **not** open 22, 4000, or 5432 publicly.
 3. Install Docker and Docker Compose v2.
 4. Copy the project to the instance, create `.env` from `.env.example`, and generate secrets.
 5. Run `docker compose up -d --build`.
-6. Open `http://<EC2-public-IP>`.
-7. For HTTPS, point a domain at the instance and put Caddy or nginx with Let's Encrypt in front of port 3000.
+6. Open the site over HTTPS.
+7. Back up the `pgdata` volume together with `.env`. If `DOC_KEY` is lost or changed, stored documents can no longer be decrypted.
 
-The API and database are **not** exposed to the internet — only the frontend (port 80) is public.
+---
+
+## Live Deployment
+
+Auru is deployed and running on AWS EC2 (Docker Compose, Caddy + Let's Encrypt HTTPS). Functional and access-control smoke testing passed 17 of 17 (health, catalog, signup, login, request create/approve/download, role-based access control).
+
+See [`DEPLOY.md`](./DEPLOY.md) for the deployment runbook. The live instance is managed separately from this repository — do not stop or terminate it without the owner's approval.
 
 ---
 
@@ -173,6 +204,8 @@ If you're running Auru for a pilot or production deployment, track these metrics
 | **Encryption coverage** | Data-at-rest protection | 100% of `Document` rows (AES-256-GCM) |
 
 Collect these from the backend database (`npx prisma studio` or direct SQL queries) and from server access logs.
+
+A techno-economic assessment (subscription-based pricing model, 12% discount rate) has been produced as a separate course deliverable — see the `AURU_Final_Submission/` folder for the Excel model, IEEE paper, and supporting evidence.
 
 ---
 
@@ -223,6 +256,8 @@ Errors return `{ error: "message" }` with the appropriate HTTP status code.
 ## Contributing
 
 See [`CONTRIBUTING.md`](./CONTRIBUTING.md). In short: open an issue first, create a branch, make your changes, and open a pull request.
+
+**Do not change:** authentication flow, AES-256-GCM encryption, Docker Compose / AWS deployment setup, public API contracts, or UI behavior.
 
 ---
 
