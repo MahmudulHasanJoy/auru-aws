@@ -16,11 +16,11 @@ export const Err = ({ children }) => children ? <p role="alert" className="mt-3 
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight" aria-label="Aura home">
+    <Link href="/" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight" aria-label="Auru home">
       <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
         <rect x="1" y="1" width="26" height="26" rx="7" fill="#101a26" stroke="#34d399" strokeWidth="1.5" />
         <path d="M8 20l6-12 6 12M10.5 16h7" fill="none" stroke="#34d399" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>Aura
+      </svg>Auru
     </Link>
   );
 }

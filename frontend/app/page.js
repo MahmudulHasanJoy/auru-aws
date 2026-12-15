@@ -32,7 +32,7 @@ export default function Home() {
     <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
       <div>
         <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">Official documents, delivered online.</h1>
-        <p className="mt-6 max-w-xl text-lg text-muted">Aura connects citizens with public offices. Request a birth certificate, national ID, e-passport or driving license, and download it once the issuing authority approves.</p>
+        <p className="mt-6 max-w-xl text-lg text-muted">Auru connects citizens with public offices. Request a birth certificate, national ID, e-passport or driving license, and download it once the issuing authority approves.</p>
         <div className="mt-9 flex flex-wrap gap-3"><Link href="/signup" className={btn('primary', 'lg')}>Create account</Link><Link href="/login" className={btn('secondary', 'lg')}>Log in</Link></div>
       </div>
       <Card className="p-5">
